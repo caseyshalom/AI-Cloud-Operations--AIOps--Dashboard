@@ -79,3 +79,13 @@ Bagian yang menangani penyediaan sumber daya secara otomatis.
 
 ---
 
+## 🚀 Cara Menjalankan (Git Clone)
+
+Jika Anda ingin mencoba proyek ini melalui `git clone`, ikuti langkah berikut:
+
+### Kloning Repositori
+```bash
+git clone https://github.com/caseyshalom/aiops-dashboard.git
+cd aiops-dashboard
+```
+
