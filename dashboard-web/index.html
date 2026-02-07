@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIOps Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#1a1a2e',
+                        cardbg: '#16213e',
+                        accent: '#0f3460',
+                        highlight: '#e94560'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-darkbg text-white min-h-screen font-sans">
+    <div class="container mx-auto p-6">
+        <header class="mb-8 flex justify-between items-center">
+            <div>
+                <h1
+                    class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-highlight">
+                    AIOps Dashboard
+                </h1>
+                <p class="text-gray-400 mt-2">Real-time System Monitoring & AI Log Analysis</p>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="h-3 w-3 bg-green-500 rounded-full animate-pulse"></span>
+                <span class="text-sm text-green-400">System Online</span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Resource Monitor Section -->
+            <section class="bg-cardbg rounded-xl shadow-lg p-6 border border-gray-700">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    System Resources
+                </h2>
+
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <!-- CPU Card -->
+                    <div class="bg-accent bg-opacity-30 rounded-lg p-4 text-center">
+                        <div class="text-gray-400 text-sm mb-2">CPU Usage</div>
+                        <div class="relative pt-1">
+                            <div class="flex mb-2 items-center justify-between">
+                                <span id="cpu-text" class="text-3xl font-bold text-blue-400">0%</span>
+                            </div>
+                            <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-gray-700">
+                                <div id="cpu-bar" style="width:0%"
+                                    class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-blue-500 transition-all duration-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RAM Card -->
+                    <div class="bg-accent bg-opacity-30 rounded-lg p-4 text-center">
+                        <div class="text-gray-400 text-sm mb-2">RAM Usage</div>
+                        <div class="relative pt-1">
+                            <div class="flex mb-2 items-center justify-between">
+                                <span id="ram-text" class="text-3xl font-bold text-purple-400">0%</span>
+                            </div>
+                            <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-gray-700">
+                                <div id="ram-bar" style="width:0%"
+                                    class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-purple-500 transition-all duration-500">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1">
+                            Used: <span id="ram-used">0</span> GB / Total: <span id="ram-total">0</span> GB
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-black bg-opacity-20 p-4 rounded-lg font-mono text-xs text-green-400 h-32 overflow-y-auto"
+                    id="system-log">
+                    > System monitor initialized...<br>
+                </div>
+            </section>
+
+            <!-- AI Log Analyzer Section -->
+            <section class="bg-cardbg rounded-xl shadow-lg p-6 border border-gray-700">
+                <h2 class="text-2xl font-semibold mb-6 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-highlight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                        </path>
+                    </svg>
+                    AI Log Analysis
+                </h2>
+
+                <form id="uploadForm" class="mb-6">
+                    <div class="flex items-center justify-center w-full">
+                        <label for="dropzone-file"
+                            class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-600 border-dashed rounded-lg cursor-pointer bg-gray-800 hover:bg-gray-700 transition">
+                            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                <svg class="w-8 h-8 mb-4 text-gray-400" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2" />
+                                </svg>
+                                <p class="mb-2 text-sm text-gray-400"><span class="font-semibold">Click to upload</span>
+                                    or drag and drop</p>
+                                <p class="text-xs text-gray-500">.TXT or .LOG files</p>
+                            </div>
+                            <input id="dropzone-file" type="file" name="file" class="hidden" accept=".txt,.log" />
+                        </label>
+                    </div>
+                    <div id="file-name" class="text-sm text-gray-400 mt-2 text-center h-5"></div>
+                    <button type="submit"
+                        class="w-full mt-4 text-white bg-gradient-to-r from-highlight to-red-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-red-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 mb-2 transition-all">Analyze
+                        with Gemini AI</button>
+                </form>
+
+                <div id="loading" class="hidden text-center py-4">
+                    <div role="status">
+                        <svg aria-hidden="true"
+                            class="inline w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-highlight"
+                            viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
+                                fill="currentColor" />
+                            <path
+                                d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
+                                fill="currentFill" />
+                        </svg>
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                    <p class="mt-2 text-sm text-gray-400">Analyzing logs...</p>
+                </div>
+
+                <div id="result"
+                    class="hidden mt-4 p-4 rounded-lg bg-gray-800 border border-gray-600 font-mono text-sm overflow-y-auto max-h-96 whitespace-pre-wrap text-gray-300">
+                    <!-- Results will appear here -->
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
