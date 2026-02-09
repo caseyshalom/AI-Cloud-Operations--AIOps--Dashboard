@@ -85,7 +85,7 @@ Jika Anda ingin mencoba proyek ini melalui `git clone`, ikuti langkah berikut:
 
 ### Kloning Repositori
 ```bash
-git clone https://github.com/caseyshalom/aiops-dashboard.git
-cd aiops-dashboard
+git clone https://github.com/caseyshalom/AI-Cloud-Operations--AIOps--Dashboard
+cd AI-Cloud-Operations--AIOps--Dashboard
 ```
 
